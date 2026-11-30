@@ -7,7 +7,7 @@
 ```mermaid
 flowchart TB
     Client["Client"] --> App["Application"]
-    App --> Data[("Database")]
+    App --> Data[("Data store (FILL: if any)")]
 ```
 <!-- FILL: replace with real components. Explain the key design note (e.g. monolith vs services) and why. -->
 

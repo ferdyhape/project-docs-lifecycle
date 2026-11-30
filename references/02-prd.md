@@ -47,7 +47,7 @@ Must-have (P0): F1…  ·  Should-have (P1): Fn…
 3. **Every requirement and story traces up to the problem statement**; drop what does not.
 4. **Acceptance criteria are provable checkboxes**, not generic sentences. Owner answers are inserted as ACs tagged `(resolved YYYY-MM-DD)`.
 5. **Dependencies run both ways**: if A depends on B, B mentions A. These dependencies decide roadmap phase order.
-6. **Open questions** use the clarification format (see principles). Once answered: move the answer into the module's AC/FR, tag `(resolved)`, add one line to the master log, and do not delete the question.
+6. **Open questions** use the clarification format (see principles). Once answered: move the answer into the module's AC/FR, tag `(resolved)`, add one line to the master log, and do not delete the question. If the user leaves it open, keep it in the module's section 6 and list it in the "Still Open" table of the master log; an unanswered question is never converted into an assumption.
 7. **Cross-module principles** (e.g. "what is sold is the product, not the item", "enforcement in the backend, not only UI") are restated in each module that touches them, not only in the overview.
 8. **Release scope** is stated explicitly in the README/overview (phased or single release).
 

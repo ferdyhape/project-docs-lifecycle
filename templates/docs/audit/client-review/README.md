@@ -1,6 +1,6 @@
 # Decisions to Confirm with the Client
 
-**Prepared:** YYYY-MM-DD · **Sources:** [revision log](../../development/revision-log.md) and audit findings awaiting a business decision · **Code status:** fixed and tested ([fix-log](../fix-log/README.md)); every decision below is **already running**, so any revision is isolated and no technical issue is pending.
+**Prepared:** YYYY-MM-DD · **Sources:** [revision log](../../development/revision-log.md) and audit findings awaiting a business decision · **Code status:** <!-- FILL after the fixes are verified: e.g. "fixed and tested (fix-log); every decision below is already running" -->.
 
 How to use: send sections A–C to the client. For each row the client answers **Correct** or **Needs revision** (with a note). The "If revised" column names the code area so a quick estimate is possible.
 

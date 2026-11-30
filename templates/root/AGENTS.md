@@ -27,7 +27,7 @@ Status text here is a snapshot and is not auto-updated. Always check the tracker
 1. Pick a task from the roadmap in phase order (check each phase's Dependency).
 2. Mark the tracker 🟡 with who/which agent is working — BEFORE coding.
 3. Create a branch per [git-workflow.md](docs/development/git-workflow.md) (never commit directly to `main`/`develop`).
-4. Work through the module checklist in [checklist.md](docs/development/checklist.md) part 1 (the layers listed there for this stack, ending with an idempotent demo seeder where the project uses one, and tests). Update [codebase-map.md](docs/development/codebase-map.md) in the same change when entry points or core responsibilities change.
+4. Work through the module checklist in [checklist.md](docs/development/checklist.md) part 1 (the layers the user confirmed for this stack, and tests). Update [codebase-map.md](docs/development/codebase-map.md) in the same change when entry points or core responsibilities change.
 5. On an ambiguous/contradictory requirement: **DO NOT ASSUME.** Ask with a concrete example (see section 5). After the answer, log it in the revision log BEFORE coding.
 6. Tests pass and the module checklist is complete → update [work-log.md](docs/development/work-log.md).
 7. Set the tracker to 🟢.
@@ -42,11 +42,11 @@ Status text here is a snapshot and is not auto-updated. Always check the tracker
 - (candidate, only if the project has database migrations) Never edit an already-merged migration; always add a new one.
 - (candidate, only if the project has roles/permissions) Never enforce authorization in the UI only; enforce it in the backend.
 - <!-- FILL: core domain principles from the spec -->
-- Do not delete/alter [docs/prd/](docs/prd/), [docs/architecture/](docs/architecture/), or the source spec without first logging the reason in the revision log.
+- (candidate) Do not delete/alter [docs/prd/](docs/prd/), [docs/architecture/](docs/architecture/), or the source spec without first logging the reason in the revision log.
 
 ## 5. When to Ask vs When You May Decide
 
-- **May decide alone:** variable/method naming, folder structure inside one domain, internal JSON shape, choosing between two equally valid technical approaches, small refactors with no behavior change.
+- **May decide alone:** variable/method naming, folder structure inside one domain, internal implementation details such as data formats, choosing between two equally valid technical approaches, small refactors with no behavior change.
 - **MUST ask first:** ambiguous business requirements, schema changes that deviate from the ERD, new libraries/services with cost or vendor impact, anything changing behavior documented in a PRD, conflicts between two documents.
 
 ### Clarification question format
@@ -66,7 +66,7 @@ After the Owner answers: summarize your understanding once, log it in the revisi
 | Need to know… | Open |
 | --- | --- |
 | Business requirement of a module | `docs/prd/<NN>-<module>.md` |
-| Database schema | `docs/architecture/02-data-model-erd.md` |
+| Data model | `docs/architecture/02-data-model-erd.md` |
 | Complex flows | `docs/architecture/03-flow-diagrams.md` |
 | UI components to reuse | `docs/architecture/04-design-system.md` |
 | Order & dependencies | `docs/development/roadmap.md` |

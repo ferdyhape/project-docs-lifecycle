@@ -8,7 +8,7 @@ Technical reference for development, separate from business requirements in [doc
 
 1. [00-tech-stack-adr.md](00-tech-stack-adr.md) — stack ADR, library list, options considered, action items.
 2. [01-architecture-overview.md](01-architecture-overview.md) — components, module→domain mapping, folder structure, endpoints, NFRs, error handling, scale.
-3. [02-data-model-erd.md](02-data-model-erd.md) — ERD + field detail per domain; basis for migrations.
+3. [02-data-model-erd.md](02-data-model-erd.md) — ERD + field detail per domain; basis for the data layer (e.g. migrations, if the stack has them).
 4. [03-flow-diagrams.md](03-flow-diagrams.md) — sequence/state diagrams for the most complex flows.
 5. [04-design-system.md](04-design-system.md) — UX principles, tokens, components, page templates.
 

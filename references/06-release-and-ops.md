@@ -31,7 +31,7 @@ Signature/date block + list of accepted open items.
 
 **Purpose:** operational notes for the production/staging server: connection method, deployment layout, CI/CD flow, file ownership, operational chores.
 
-**Hard rule: this file is gitignored and never committed.** It may contain hosts/usernames. Put it in `.gitignore` at creation time and verify with `git check-ignore`.
+**Hard rule: this file is gitignored and never committed.** It may contain hosts/usernames. Put it in `.gitignore` at creation time and, once the folder is a git repository, verify with `git check-ignore`.
 
 **Sections:** SSH connection (method only; never passwords/keys) · deployment structure (paths, web root, shared vs release dirs) · CI/CD flow (trigger, steps, related workflow files) · required secrets/variables (names only, never values) · file ownership decisions (dated) · operational chores (queue worker, scheduler, backup, log rotation) · notes.
 

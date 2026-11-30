@@ -10,9 +10,18 @@ set -euo pipefail
 
 if [ "${2:-}" = "--check" ]; then
   cd "$1"
-  echo "Leftover placeholders in $1:"
-  OUT=$(grep -rnE '\{\{[A-Z_]+\}\}|<!-- FILL|\(candidate|\]\((\.\./)*(prd/)?(NN-|01-<|01-module)' AGENTS.md CLAUDE.md docs .github 2>/dev/null || true)
-  if [ -z "$OUT" ]; then echo "none"; else echo "$OUT"; echo; echo "Total: $(echo "$OUT" | wc -l) lines in $(echo "$OUT" | cut -d: -f1 | sort -u | wc -l) files"; fi
+  FILES=(AGENTS.md CLAUDE.md .gitignore docs .github)
+  count() { grep -rnE "$1" "${FILES[@]}" 2>/dev/null | wc -l | tr -d ' '; }
+  echo "Placeholder report for $1"
+  echo "  FILL markers:            $(count '<!-- FILL')"
+  echo "  {{...}} placeholders:    $(count '\\{\\{[A-Z_]+\\}\\}')"
+  echo "  (candidate) rules:       $(count '\\(candidate')"
+  echo "  (assumed, confirm) tags: $(count '\\(assumed, confirm\\)')"
+  echo "  blanks (____, YYYY-MM-DD, NN-/<module> links): $(count '_{4,}|YYYY-MM-DD|\\]\\((\\.\\./)*(prd/)?(NN-|01-<|01-module)')"
+  echo
+  echo "FILL markers are acceptable ONLY for items the user skipped. Each (assumed, confirm) must be confirmed or removed."
+  echo "Per-file FILL counts:"
+  grep -rcE '<!-- FILL' "${FILES[@]}" 2>/dev/null | grep -v ':0$' | sort -t: -k2 -nr | head -30 || true
   exit 0
 fi
 
@@ -58,6 +67,12 @@ for entry in "${DIRS[@]}"; do
     while IFS= read -r f; do copy_file "$f" "$TARGET/$entry/${f#$base/}"; done < <(find "$base" -type f)
   fi
 done
+
+# late: make sure docs/INDEX.md links the audit and review-package folders
+if [ "$PHASE" != "early" ] && [ -f "$TARGET/docs/INDEX.md" ] && ! grep -q 'audit/' "$TARGET/docs/INDEX.md"; then
+  printf '\n## 5. Audit and Review (added when the late set was scaffolded)\n- [audit/README.md](audit/README.md) — code-vs-docs audit, fix-log, re-audit, client-review.\n- [review-package/README.md](review-package/README.md) — client review package (PDF). Remove this line if the package is dropped.\n' >> "$TARGET/docs/INDEX.md"
+  echo "update $TARGET/docs/INDEX.md (audit/review links)"
+fi
 
 # server-access.md must never be committed
 if [ "$PHASE" != "late" ]; then

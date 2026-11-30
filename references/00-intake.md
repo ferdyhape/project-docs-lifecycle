@@ -32,12 +32,16 @@ Must be answered; no defaults may be silently chosen:
 - Any decision with cost/vendor/product-direction impact is confirmed before being written as final.
 - Expected scale (users, branches/tenants, data volume), for the scale & reliability section.
 - Libraries the user mandates or forbids.
+- **Stack options (when the stack is undecided):** the agent may propose 2–3 options at the level of architectural style (no vendor or product names, tagged `[hunch]`), but the user chooses. Record "Chosen option: pending" until they do.
+- Data protection or privacy rules, and whether write actions need audit logging (ask; do not presume).
 
 ## Gate 4 — Development process
 
 - Test framework/command, CI availability, environments (local/staging/prod).
 - Commit format preference and review rule (who reviews).
-- Seeder/demo data policy and which environments may run it.
+- Seeder/demo data policy and which environments may run it (ask whether a seeder is wanted at all).
+- Which roadmap phases exist and whether a shared "foundation" phase (auth, roles, logging) is wanted; confirm the module order.
+- Which checklist items apply to this project (each candidate item is confirmed or deleted).
 
 ## Gate 5 — Release / audit / review package
 
@@ -47,7 +51,7 @@ Must be answered; no defaults may be silently chosen:
 
 ## Rules while asking
 
-0. **Batching:** Gate 0 has 7 items. Ask the choice items (language, scope, stack status, branch strategy) in one AskUserQuestion batch (max 4), and the free-text items (name/description, owner and PR handling, existing material) in chat. A batch is not a gate: summarize only after the whole gate is answered.
+0. **Batching:** Gate 0 has 7 items. Ask the first four choice items (language, scope, stack status, branch strategy) in one AskUserQuestion batch (max 4). Ask everything else in chat: repo host, name/description, owner and PR handling, existing material. A batch is not a gate: summarize only after the whole gate is answered.
 0b. **"No preference", skipped, or no answer is NOT a decision.** Do not pick a default. Re-ask in chat with the options spelled out, or record the item as `<!-- FILL -->` and say so in the report.
 
 1. **Do not fill a placeholder from guesses.** If the user has not answered, leave `<!-- FILL: ... -->` or mark `(assumed, confirm)`, and list those items in your report.

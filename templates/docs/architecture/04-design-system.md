@@ -2,6 +2,8 @@
 
 **Status:** Draft · **Platform:** <!-- FILL --> · **Mandatory UX principle:** <!-- FILL -->
 
+> Optional document. If the user has decided nothing yet, keep every section as `<!-- FILL -->` or drop the file. Mark each section "Not decided" rather than inventing values.
+
 ## 1. Design Principles
 ## 2. Layout Shell
 ## 3. Design Tokens  (tag unconfirmed values `(assumed, confirm)`; after implementation `(implemented)`)

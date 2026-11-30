@@ -26,7 +26,7 @@ A module is NOT done while any item below is unchecked.
 **Tests**
 - [ ] Unit tests for non-trivial services/calculations.
 - [ ] Feature tests: happy path + at least one edge case per module (resolved ambiguities make good edge cases).
-- [ ] A test proves the seeder can be re-run without duplicating records or balances.
+- [ ] <!-- FILL: extra test items for this project (e.g. seeder re-run), or delete -->
 
 **Before PR**
 - [ ] Run the PR checklist in [git-workflow.md](git-workflow.md).
