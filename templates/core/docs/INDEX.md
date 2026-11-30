@@ -25,7 +25,7 @@ docs/
 
 ## Optional documents (added only when the user chose them)
 
-<!-- Entries are appended by scaffold.sh --with <pack>. -->
+<!-- scaffold:optional-docs  (marker used by scaffold.sh; keep it, do not translate it. Links for chosen packs are added right below.) -->
 
 ## Keeping Documentation in Sync
 

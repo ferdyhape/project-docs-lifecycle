@@ -35,7 +35,7 @@ Two parts:
 
 ## git-workflow.md
 
-Sections: (1) branch strategy, (2) commit messages, (3) review & integration, (4) handoff rule for AI agents, (5) conflicts, (6) project-specific rules (e.g. schema/data changes, only if confirmed). Every rule is a candidate until the user confirms it; with no remote host or no review process, write that explicitly instead of copying a team workflow.
+Core file `git-workflow.md` is deliberately short: (1) repository and history, (2) commit messages, (3) review, integration, and agent handoff. Team practices (branch naming, merge methods, conflict handling, schema-change rules) are optional blocks in [09-optional-blocks.md](09-optional-blocks.md). Every rule is a candidate until the user confirms it; with no remote host or no review process, write that explicitly instead of copying a team workflow.
 
 Every rule is a candidate. Ask first; write `Not applicable` when it does not fit (solo work, no remote, no review). Common shapes, from [09-optional-blocks.md](09-optional-blocks.md): long-lived branches and naming; commit message format; who reviews and how changes are integrated; the agent handoff rule (what it must hand over, who opens/merges requests); how conflicts are resolved; project-specific rules for schema or demo-data changes. **Concept conflicts** (two changes assume different things) always apply: stop, record an open question, ask, then continue.
 

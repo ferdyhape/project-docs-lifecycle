@@ -1,6 +1,6 @@
 # ADR-001: Technology Decisions — {{PROJECT_NAME}}
 
-**Status:** <!-- FILL: Proposed | Accepted | Not applicable -->  ·  **Date:** YYYY-MM-DD  ·  **Decided by:** <!-- FILL: who; "pending" if undecided -->
+**Status:** <!-- FILL: Proposed | Accepted | Partly decided (list what is pending) | Not applicable -->  ·  **Date:** YYYY-MM-DD  ·  **Decided by:** <!-- FILL: who; "pending" if undecided -->
 
 > If the user has NOT decided, this record stays "Proposed" and "Chosen option: pending". The agent may propose options at the level of architectural style (no vendor or product names, tagged `[hunch]`); the user chooses.
 

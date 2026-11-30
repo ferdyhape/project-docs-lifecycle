@@ -22,7 +22,6 @@ Chronological record of progress: "what was done", not "what was decided" (that 
 **Blockers/notes (optional):**
 - …
 
-**Review/PR (if any):** <!-- FILL -->
 ```
 
 ---

@@ -12,6 +12,7 @@ The core templates are deliberately neutral. This file holds content that is com
 | **Interface conventions** | "How is the system used: CLI, API, UI, files?" | architecture overview section 4 | Command/flag list, endpoint list and response envelope, screen list: only what is decided. |
 | **UI reuse rules** | "Is there a user interface with reusable components?" | design-system pack | Reuse list, no duplicated markup, how scripts attach. |
 | **Hosting/CI notes** | "Is it deployed to a server? Is there CI/CD?" | server-access pack; roadmap release phase | Connection method, deploy flow, secret names (never values). |
+| **Branch and conflict practices** | "Are there branches? How are they named and how are conflicts resolved?" | git-workflow section 1 | Naming pattern, branch granularity, "resolve conflicts on your own branch, never force-push shared branches". |
 | **Review process** | "Who reviews, and how are changes integrated?" | git-workflow sections 3–4; AGENTS.md handoff | Reviewer, merge method, who opens/merges requests, what the agent must hand over. |
 | **Privacy/data protection** | "Is any data sensitive? Any legal or retention rules?" | ADR constraints; PRD NFR | Only the rules the user states; the rest stays FILL. |
 | **Shared foundation phase** | "Is there something every module needs first (auth, shared services, logging)?" | roadmap | A "Foundation" phase listing only confirmed items. |

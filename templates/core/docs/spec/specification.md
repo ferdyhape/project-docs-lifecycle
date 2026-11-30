@@ -1,6 +1,6 @@
 # {{PROJECT_NAME}} Specification
 
-_Basis for the PRD; distilled from <!-- FILL: the actual sources, e.g. "the Owner's kickoff answers" -->._
+_Basis for the PRD; distilled from <!-- FILL: the actual sources, e.g. "the user's kickoff answers" -->._
 
 > Part of the project documentation — see [docs/INDEX.md](../INDEX.md).
 > **Section rule:** if a section does not apply, write `Not applicable — decided YYYY-MM-DD by <who>` and log it. Sections below are prompts, not facts.
@@ -22,6 +22,10 @@ Core principles (only those the user states):
 - <!-- FILL: testable rule, short bullet. Cite "see Decision #N" where relevant. -->
 
 <!-- One section per area the user describes. Do not import section names from other projects. -->
+
+## Glossary (optional)
+
+<!-- FILL: terms the user uses that others would not know; or "Not applicable — decided …". Do not invent terms. -->
 
 ## N. Appendix: Decision History
 

@@ -32,7 +32,7 @@ This text is a snapshot and is not auto-updated. The real status is the tracker 
 4. Work through the module checklist in [checklist.md](docs/development/checklist.md) part 1 (only items the user confirmed apply).
 5. On an ambiguous or contradictory requirement: **do not assume.** Ask using section 5; log the answer in the revision log BEFORE coding.
 6. If the project has tests, they pass; the checklist is complete → update [work-log.md](docs/development/work-log.md); set the tracker to done.
-7. Hand over per the handoff rule in [git-workflow.md](docs/development/git-workflow.md) <!-- FILL: depends on repo host and review process; if none, say so -->.
+7. If [git-workflow.md](docs/development/git-workflow.md) defines a handoff rule, follow it; if it says Not applicable, there is nothing to hand over.
 
 ## 4. Hard Constraints (non-negotiable)
 

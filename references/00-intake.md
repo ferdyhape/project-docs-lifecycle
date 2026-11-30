@@ -11,7 +11,7 @@ This skill NEVER invents project facts. Before scaffolding or writing any docume
 5. **Version control**: is there a repository? Is there a remote host (GitHub/GitLab/other/none)? Which branch strategy, if any? Is there a pull/merge-request or review flow, or none?
 6. **Who decides (Owner/PM or the user alone)**, and **who reviews and integrates changes** (a person, none)? Drives the AGENTS.md handoff rule.
 7. **Audience and outside parties**: is there a client or an outside reviewer who must approve or read the documents? (Decides whether audit/client-review/review-package make sense.)
-8. **Optional packs**: offer the list from `scaffold.sh --list-packs`, **with each pack's presuppositions** (shown in the list), and scaffold only the ones the user picks. Core documents are always created; a core section that does not apply is marked "Not applicable".
+8. **Optional packs**: FIRST show the list from `scaffold.sh --list-packs` in chat, **with each pack's presuppositions**, and only then ask which (if any) to add. Never put packs in an AskUserQuestion card before the user has seen the presuppositions. Scaffold only the ones the user picks. Core documents are always created; a core section that does not apply is marked "Not applicable".
 9. **Existing material** (brief, notes, transcripts, an old system)? Ask for paths and read them before drafting.
 
 After Gate 0: summarize your understanding once and let the user correct it before scaffolding.
@@ -61,6 +61,7 @@ After Gate 0: summarize your understanding once and let the user correct it befo
 ## Rules while asking
 
 0. **Batching:** AskUserQuestion takes at most 4 questions per call. Put choice items there; put free-text and open items in chat. A batch is not a gate: summarize only after the whole gate is answered.
+0a. **If an AskUserQuestion card comes back as "No preference" for every question, switch to chat for the rest of that gate;** cards fit only single-choice items (items 2, 5, 6 of Gate 0 are multi-part, so ask them in chat).
 0b. **"No preference", skipped, or no answer is NOT a decision.** Do not pick a default. Re-ask in chat with the options spelled out, or record the item as `<!-- FILL -->` and say so in the report.
 1. **Do not fill a placeholder from guesses.** If the user has not answered, leave `<!-- FILL: ... -->` or mark `(assumed, confirm)`, and list those items in your report.
 2. Do not carry names, numbers, or decisions from a previous project.

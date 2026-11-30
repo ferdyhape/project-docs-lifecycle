@@ -1,7 +1,7 @@
 # PRD: {{PROJECT_NAME}} — Overview
 
-**Status:** Draft · **Source:** [Specification](../spec/specification.md) · **Reviewer:** <!-- FILL -->
-**Release scope:** <!-- FILL -->
+**Status:** Draft · **Source:** [Specification](../spec/specification.md) · **Reviewer (if any):** <!-- FILL -->
+**Release scope (if any):** <!-- FILL -->
 
 > **Section rule:** a section that does not apply is marked `Not applicable — decided YYYY-MM-DD by <who>`. Never fill from guesses.
 

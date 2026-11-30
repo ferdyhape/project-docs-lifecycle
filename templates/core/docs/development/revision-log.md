@@ -6,7 +6,7 @@ Log for **statements, concept revisions, or new decisions** that arise DURING de
 
 ## When an Entry Is Mandatory
 
-- The Owner/user states something that changes or clarifies an existing requirement.
+- The user states something that changes or clarifies an existing requirement.
 - A developer/agent finds an ambiguous/contradictory requirement while implementing (DO NOT assume; ask first, then log the answer).
 - A technical design decision deviates from [docs/architecture/](../architecture/).
 - Scope changes.
@@ -20,7 +20,7 @@ An entry MUST be propagated to the source documents:
 - Data/architecture change → update whichever affected architecture documents exist (ADR, overview, and the data-model or flow documents if the project has them).
 This file is a chronological INDEX pointing to those changes, not a substitute for them.
 
-## How to Fill (newest first)
+## How to Fill (newest first: insert new entries at the TOP, below the `---`)
 
 ```markdown
 ## YYYY-MM-DD — <short topic>

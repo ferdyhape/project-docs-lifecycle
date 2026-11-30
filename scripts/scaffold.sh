@@ -53,7 +53,9 @@ if [ "${2:-}" = "--check" ]; then
   echo "  {{...}} placeholders:    $(count '\{\{[A-Z_]+\}\}')"
   echo "  (candidate) rules:       $(count '\(candidate')"
   echo "  (assumed, confirm) tags: $(count '\(assumed, confirm\)')"
-  echo "  blanks (____, YYYY-MM-DD, <module> links): $(count '_{4,}|YYYY-MM-DD|\]\((\.\./)*(prd/)?(NN-|01-<|01-module)')"
+  echo "  \"Section rule\" blockquotes still present: $(count '> \*\*Section rule')  (remove once a file is filled)"
+  echo "  \"Not applicable\" decisions recorded: $(count 'Not applicable — decided [0-9]{4}|Tidak berlaku — diputuskan [0-9]{4}')"
+  echo "  blanks (____, <module> links): $(count '_{4,}|\]\((\.\./)*(prd/)?(NN-|01-<|01-module)')"
   echo
   echo "FILL markers are acceptable ONLY for items the user skipped. Each (assumed, confirm) must be confirmed or removed."
   echo "Per-file FILL counts:"
@@ -133,8 +135,13 @@ for p in "${CHOSEN[@]}"; do
   line="$(pack_index_line "$p")"
   idx="$TARGET/docs/INDEX.md"
   if [ -n "$line" ] && [ -f "$idx" ] && ! grep -qF -- "$line" "$idx"; then
-    awk -v l="$line" '{print} /Entries are appended by scaffold.sh/{print l}' "$idx" > "$idx.tmp" && mv "$idx.tmp" "$idx"
-    echo "update $idx (+ $p)"
+    if grep -q 'scaffold:optional-docs' "$idx"; then
+      awk -v l="$line" '{print} /scaffold:optional-docs/{print l}' "$idx" > "$idx.tmp" && mv "$idx.tmp" "$idx"
+      echo "update $idx (+ $p)"
+    else
+      printf '\n%s\n' "$line" >> "$idx"
+      echo "WARNING: marker 'scaffold:optional-docs' not found in $idx; appended the $p link at the end. Move it under the optional-documents section." >&2
+    fi
   fi
   GI="$TARGET/.gitignore"
   if [ "$p" = "server-access" ] && ! grep -qs 'docs/development/server-access.md' "$GI" 2>/dev/null; then

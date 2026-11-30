@@ -18,9 +18,9 @@ Two parts: (1) a template Definition of Done reused for every module, (2) a stat
 
 ## 2. Status Tracker
 
-| Phase | Module | Status | Review/PR (if any) | Notes |
-| --- | --- | --- | --- | --- |
-| <!-- FILL: one row per confirmed phase --> | | ⬜ Not started | | |
+| Phase | Module | Status | Notes |
+| --- | --- | --- | --- |
+| <!-- FILL: one row per confirmed phase --> | | ⬜ Not started | |
 
 **Legend:** ⬜ Not started · 🟡 In progress · 🟢 Done (passed part 1) · 🔴 Blocked (reason in Notes + revision log)
 
