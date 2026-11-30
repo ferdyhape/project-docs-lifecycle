@@ -11,7 +11,8 @@ set -euo pipefail
 if [ "${2:-}" = "--check" ]; then
   cd "$1"
   echo "Leftover placeholders in $1:"
-  grep -rnE '\{\{[A-Z_]+\}\}|<!-- FILL|\(candidate|\]\((\.\./)*(prd/)?(NN-|01-<|01-module)' AGENTS.md CLAUDE.md docs .github 2>/dev/null || echo "none"
+  OUT=$(grep -rnE '\{\{[A-Z_]+\}\}|<!-- FILL|\(candidate|\]\((\.\./)*(prd/)?(NN-|01-<|01-module)' AGENTS.md CLAUDE.md docs .github 2>/dev/null || true)
+  if [ -z "$OUT" ]; then echo "none"; else echo "$OUT"; echo; echo "Total: $(echo "$OUT" | wc -l) lines in $(echo "$OUT" | cut -d: -f1 | sort -u | wc -l) files"; fi
   exit 0
 fi
 

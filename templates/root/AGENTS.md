@@ -41,7 +41,7 @@ Status text here is a snapshot and is not auto-updated. Always check the tracker
 - (candidate) No direct commits to protected branches, no force-push to shared branches, no merging your own PR without review.
 - (candidate, only if the project has database migrations) Never edit an already-merged migration; always add a new one.
 - (candidate, only if the project has roles/permissions) Never enforce authorization in the UI only; enforce it in the backend.
-- - <!-- FILL: core domain principles from the spec -->
+- <!-- FILL: core domain principles from the spec -->
 - Do not delete/alter [docs/prd/](docs/prd/), [docs/architecture/](docs/architecture/), or the source spec without first logging the reason in the revision log.
 
 ## 5. When to Ask vs When You May Decide

@@ -60,7 +60,7 @@ Do not scaffold or draft content. Output the Gate 0 question list from [00-intak
    ```
    The script refuses to run without `--confirmed` (your statement that Gate 0 was answered). Check for leftovers any time with `scaffold.sh <project-folder> --check`.
    - **Language:** templates are generated in English. If the user chose another language at Gate 0, translate headings and boilerplate of each file when you fill it; keep file names and structure unchanged.
-   - **Dropping documents:** delete the unwanted files and remove their links from `docs/INDEX.md` and `AGENTS.md`; log the removal in the revision log once it exists. Run `--check` afterwards.
+   - **Dropping documents:** the script has no per-file filter. Delete the unwanted file, then find every reference with `grep -rn "<file-name>" AGENTS.md docs` and remove those links (typically `docs/INDEX.md`, `docs/architecture/README.md`, `AGENTS.md`; the INDEX architecture line lists several links, so edit the link, not the whole line). Log the removal in the revision log. Run `--check` afterwards.
    - **Templates are skeletons, not decisions.** Anything in them that reads like a rule (hard constraints, checklist items, library lists) is a CANDIDATE: keep it only if the user confirmed it fits this project, otherwise delete or rewrite it. In particular, do not assume a web stack, migrations, roles, or a GitHub host.
    - `early` (default): AGENTS.md, CLAUDE.md, copilot pointer, INDEX, spec, PRD, architecture, development.
    - `late`: `docs/audit/` and `docs/review-package/` (+ PDF tooling). Run when approaching UAT.

@@ -16,7 +16,7 @@ Must be answered; no defaults may be silently chosen:
 
 ## Gate 1 — Spec
 
-- Roles and what each may do (ask for each role; do not infer from the project type).
+- Roles and what each may do (ask for each role; do not infer from the project type). Also ask which roles are deliberately NOT used.
 - Core business rules and the 3–5 principles that must never be violated.
 - For every rule you are unsure of: ask with a concrete example (format in principles.md). Unanswered items are written as `(assumed, confirm)` or left as `<!-- FILL -->`; never stated as fact.
 
@@ -46,6 +46,9 @@ Must be answered; no defaults may be silently chosen:
 - Which comparison baseline for the audit (branches/commits)? Should the audit be read-only?
 
 ## Rules while asking
+
+0. **Batching:** Gate 0 has 7 items. Ask the choice items (language, scope, stack status, branch strategy) in one AskUserQuestion batch (max 4), and the free-text items (name/description, owner and PR handling, existing material) in chat. A batch is not a gate: summarize only after the whole gate is answered.
+0b. **"No preference", skipped, or no answer is NOT a decision.** Do not pick a default. Re-ask in chat with the options spelled out, or record the item as `<!-- FILL -->` and say so in the report.
 
 1. **Do not fill a placeholder from guesses.** If the user has not answered, leave `<!-- FILL: ... -->` or mark `(assumed, confirm)`, and list those items in your report.
 2. Do not carry names, numbers, or decisions from a previous project.
