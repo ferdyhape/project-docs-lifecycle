@@ -1,6 +1,6 @@
 # 01 — Source Specification
 
-**Location:** `docs/spec/specification.md` (rename to `<Project Name> Specification.md` only if you also update every link and INDEX.md) · **Skeleton:** `templates/docs/spec/specification.md`
+**Location:** `docs/spec/specification.md` (rename to `<Project Name> Specification.md` only if you also update every link and INDEX.md) · **Skeleton:** `templates/core/docs/spec/specification.md`
 
 ## Purpose
 
@@ -18,7 +18,7 @@ _Basis for the PRD; clean version distilled from <sources>._
 > Part of the project documentation, see INDEX.md
 
 ## 1. System Summary          ← one paragraph + 3–5 core principles
-## 2. Roles & Access          ← table Role | Rights & Responsibilities; note roles deliberately NOT used
+## 2. Actors & Access        ← who uses the system and what each may do; a roles table ONLY if the user confirmed roles; if there are none, record "No roles" as a numbered decision
 ## 3…N. One section per business area  ← rules as short bullets, not long paragraphs
 ## N+1. Appendix: Decision History     ← numbered list, append-only
 ```
@@ -35,7 +35,7 @@ Business-area sections come ONLY from the areas the user describes; do not impor
 
 ## Maintenance
 
-Every requirement change during development: add a Decision History entry + update the related rule section, in the same PR as the PRD change and the revision-log entry.
+Every requirement change during development: add a Decision History entry + update the related rule section, in the same change as the PRD change and the revision-log entry.
 
 ## Common mistakes
 

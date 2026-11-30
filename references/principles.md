@@ -8,8 +8,8 @@ These rules apply to every document in this skill. Project documentation rarely 
 | --- | --- |
 | Initial domain/business rules + decision history | `docs/spec/` |
 | Per-module requirements (user stories, acceptance criteria, FRs) | `docs/prd/` |
-| Data schema | `docs/architecture/02-data-model-erd.md` |
-| Complex flows | `docs/architecture/03-flow-diagrams.md` |
+| Data model (if the project has one) | `docs/architecture/02-data-model.md` |
+| Complex flows (if any) | `docs/architecture/03-flow-diagrams.md` |
 | Stack decisions | `docs/architecture/00-tech-stack-adr.md` |
 | Work order and dependencies | `docs/development/roadmap.md` |
 | Definition of done + module status | `docs/development/checklist.md` |
@@ -20,7 +20,7 @@ Other documents **link**, never copy. `CLAUDE.md` and `copilot-instructions.md` 
 
 ## 2. Requirement changes are always two-way
 
-When the PRD changes because of a finding during coding, the source spec and the related ERD/architecture are updated **in the same PR**, and an entry is added to the revision log. The revision log is a chronological index pointing at the changes; it does not replace updating the source documents.
+When the PRD changes because of a finding during coding, the source spec and the related architecture documents are updated **in the same change**, and an entry is added to the revision log. The revision log is a chronological index pointing at the changes; it does not replace updating the source documents.
 
 ## 3. Mandatory order when a requirement is ambiguous
 
@@ -41,7 +41,7 @@ Illustrative shape only: "The PRD says <rule>. It does not say what happens when
 ### Ask vs decide boundary
 
 - **May decide alone:** naming, folder structure inside one domain, internal JSON shape, choices between two equally valid technical approaches, small refactors with no behavior change.
-- **Must ask:** ambiguous business requirement, schema change that deviates from the ERD, new library/service with cost or vendor impact, anything changing behavior documented in the PRD, a conflict between two documents.
+- **Must ask:** ambiguous business requirement, change that deviates from a documented data model, new library/service with cost or vendor impact, anything changing behavior documented in the PRD, a conflict between two documents.
 
 ## 4. Provenance: mark where facts come from
 

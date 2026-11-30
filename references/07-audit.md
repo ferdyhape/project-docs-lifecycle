@@ -1,6 +1,6 @@
 # 07 — Audit, Fix-Log, Re-audit, Client-Review
 
-**Location:** `docs/audit/` · **Skeletons:** `templates/docs/audit/` (scaffold phase `late`)
+**Location:** `docs/audit/` · **Skeletons:** `templates/packs/audit/` (optional pack `audit`)
 
 ## Purpose
 
@@ -23,7 +23,7 @@ Answer: **does the code actually match what the documents claim?** Documents are
 ## Method (state it in the README)
 
 1. **Git:** `git log`/`diff` baseline..target, first-parent merge history, per-file history of key files.
-2. **Documents:** AGENTS.md, roadmap, tracker, work-log, revision-log, codebase-map, PRD, ERD, ADR, spec.
+2. **Documents:** AGENTS.md, roadmap, tracker, work-log, revision-log, codebase-map, PRD, architecture documents (including the data model if one exists), ADR, spec.
 3. **Code (the core of the audit):** read-only audits, ideally parallel by area (e.g. phases 0–4, 5–8, 9–14 + cross-cutting): migrations, models, services, controllers, routes, requests, middleware, seeders, scheduler, test contents. Match each document claim to `path:line` evidence.
 4. **Re-verify key findings manually** before reporting (mark ★).
 5. **Read-only:** the audit changes no code, no existing docs, no config; the only change is the new audit folder on a new branch.

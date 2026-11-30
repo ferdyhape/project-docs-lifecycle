@@ -1,6 +1,6 @@
 # 02 — PRD (Product Requirements Document)
 
-**Location:** `docs/prd/` · **Skeleton:** `templates/docs/prd/` (`README.md`, `00-overview.md`, `_module.md`, `99-open-questions-and-assumptions.md`)
+**Location:** `docs/prd/` · **Skeleton:** `templates/core/docs/prd/` (`README.md`, `00-overview.md`, `_module.md`, `99-open-questions-and-assumptions.md`)
 
 If a `prd-template` skill is available, use it for the writing process (problem statement first, solution later). This reference governs the **shape of the PRD set**.
 
@@ -13,7 +13,7 @@ Translate the spec into requirements that can be built and tested, **split per m
 | File | Content |
 | --- | --- |
 | `README.md` | Module index table: `# | File | Module | Source spec section`; reading order; open-question status; release scope |
-| `00-overview.md` | Problem statement, proposed solution, success metrics (with baselines), context, role/persona summary, scope, platform assumptions |
+| `00-overview.md` | Problem statement, proposed solution, success metrics (with baselines), context, actors (or "one kind of user"), scope, environment assumptions |
 | `01…NN-<module>.md` | One file per business module (copy `_module.md`, rename to the real module name, then delete `_module.md`) |
 | `99-open-questions-and-assumptions.md` | Compact log of every resolved open question, table `# | Module | Question | Decision` |
 
@@ -48,13 +48,13 @@ Must-have (P0): F1…  ·  Should-have (P1): Fn…
 4. **Acceptance criteria are provable checkboxes**, not generic sentences. Owner answers are inserted as ACs tagged `(resolved YYYY-MM-DD)`.
 5. **Dependencies run both ways**: if A depends on B, B mentions A. These dependencies decide roadmap phase order.
 6. **Open questions** use the clarification format (see principles). Once answered: move the answer into the module's AC/FR, tag `(resolved)`, add one line to the master log, and do not delete the question. If the user leaves it open, keep it in the module's section 6 and list it in the "Still Open" table of the master log; an unanswered question is never converted into an assumption.
-7. **Cross-module principles** (e.g. "what is sold is the product, not the item", "enforcement in the backend, not only UI") are restated in each module that touches them, not only in the overview.
+7. **Cross-module principles** (whatever the user declared as a principle) are restated in each module that touches them, not only in the overview.
 8. **Release scope** is stated explicitly in the README/overview (phased or single release).
 
 ## Suggested authoring process
 
 1. Overview first (problem, metrics, scope).
-2. Foundation modules (roles, master data) → transactional modules → reporting/dashboard → supporting modules (content, tracking).
+2. Order modules by dependency, in the order the user confirms; do not add modules the user did not name.
 3. Collect every open question, ask the Owner in one session with concrete examples, resolve all of them before architecture is final.
 4. Sync answers into the spec (Decision History) and module PRDs.
 

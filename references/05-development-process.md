@@ -1,6 +1,6 @@
 # 05 — Development Process Documents
 
-**Location:** `docs/development/` · **Skeletons:** `templates/docs/development/`
+**Location:** `docs/development/` · **Skeletons:** `templates/core/docs/development/`
 
 Six living documents that run the daily work. Each has one job; do not let them overlap.
 
@@ -9,7 +9,7 @@ Six living documents that run the daily work. Each has one job; do not let them 
 | `roadmap.md` | **What order**: phases with dependencies and definition of done | When scope/order changes |
 | `checklist.md` | **When is a module done** (template DoD) + **where are we** (status tracker) | Tracker at start and end of every phase |
 | `git-workflow.md` | **How code moves**: branches, commits, PRs, review, conflicts | Rarely |
-| `codebase-map.md` | **Where things live** in code | In the same PR as structural changes |
+| `codebase-map.md` | **Where things live** in code | In the same change as structural changes |
 | `work-log.md` | **What was done** per session (chronological) | Every session |
 | `revision-log.md` | **What was decided/changed** mid-development | Before coding the affected change |
 
@@ -23,39 +23,28 @@ Six living documents that run the daily work. Each has one job; do not let them 
   - Checkbox task list (migration → model → service → endpoints → jobs → …)
   - **Dependency:** which earlier phases
   - **Definition of Done:** an observable end-to-end result, not "code written"
-- Phase 0 = project setup (framework, packages, tooling, folder structure, env). Phase 1 = foundation & cross-cutting (auth, roles, audit log, shared services). Last phase = hardening & go-live prep. Independent phases (e.g. content/CMS, HR) are annotated "can run in parallel".
+- Phases come from the user's confirmed modules and order. A setup phase, a shared "foundation" phase, and a final release/handoff phase exist only if the user confirms them (otherwise `Not applicable`). Independent phases are annotated "can run in parallel".
 - Items discovered later (e.g. by an audit) are added with a dated note, not silently inserted.
 
 ## checklist.md
 
 Two parts:
 
-1. **Per-module template DoD**, reused for every module. Groups:
-   - *Backend:* migration matches ERD (else update ERD), models/relations, policies tested with an **unauthorized role** (must be rejected, not just hidden), service classes for non-trivial logic, activity-log on every create/update/delete, controllers/routes, form-request validation, idempotent demo seeder wired to an opt-in demo seeder.
-   - *Frontend:* reuse existing components, JS in the components folder via data-attributes, desktop check.
-   - *Requirement traceability:* every FR checked one by one; every acceptance criterion provable.
-   - *Tests:* unit for non-trivial services, feature for happy path + at least one edge case per module (resolved ambiguities are good edge cases), seeder re-run does not duplicate records.
-   - *Before PR:* git-workflow PR checklist, work log updated, any deviation already logged in the revision log.
+1. **Per-module Definition of Done**, reused for every module. Every item is a CANDIDATE: keep it only if the user confirmed it applies, mark the rest `Not applicable — decided …`. Example groups (ask before including any): implementation steps in the order of the confirmed stack; data/schema matches the documented model (update the model if it deviates); access checked with an unauthorized actor, if the project has access control; audit logging, if wanted; tests (command and coverage); demo/test data, if used. Always present: every FR and acceptance criterion checked one by one; deviations logged in the revision log BEFORE handoff; work log updated.
 2. **Status tracker table:** `Phase | Module | Status | PR | Notes`. Legend: ⬜ not started · 🟡 in progress · 🟢 done (passed part 1) · 🔴 blocked (reason in Notes + revision log). Update at the start (🟡) **before coding** and at the end (🟢).
 
 ## git-workflow.md
 
-Sections: (1) branch strategy, (2) team split with minimal conflict, (3) commit message, (4) migration & database rules, (5) PR & review, (6) conflicts, (7) AI-agent rules.
+Sections: (1) branch strategy, (2) commit messages, (3) review & integration, (4) handoff rule for AI agents, (5) conflicts, (6) project-specific rules (e.g. schema/data changes, only if confirmed). Every rule is a candidate until the user confirms it; with no remote host or no review process, write that explicitly instead of copying a team workflow.
 
-- **Branches:** `main` always deployable; `develop` integration (decide at kickoff and log it; small teams may skip). Names `<type>/<phase>-<short-desc>`; types `feature/ fix/ chore/ hotfix/`. **Golden rule: one branch = one module/phase.**
-- **Team split:** assign per domain folder, not cross-domain feature; never two people on the same phase without a clear file split; check the tracker first.
-- **Commits:** `type(scope): description`; no generic messages (`update`, `wip` only temporarily, squashed on merge).
-- **Migrations:** always a new migration after merge; descriptive names; if schema deviates from the ERD, update the ERD in the same PR; demo seeder rules.
-- **PR:** pre-PR checklist (rebase, tests green, module checklist ticked, no secrets), PR body links phase + PRD module + revision-log entry for deviations, ≥1 reviewer (human or separate agent), **squash merge**.
-- **Handoff for AI agents:** agent pushes and posts `https://github.com/<owner>/<repo>/compare/<base>...<branch>?expand=1`; the user opens/merges the PR and reports status; agent waits for merge confirmation before starting dependent phases.
-- **Conflicts:** code conflicts resolved on your own branch by rebase, never force-push shared branches; **concept conflicts** (two PRs assume different things) → stop, record as an open question, ask, then continue.
+Every rule is a candidate. Ask first; write `Not applicable` when it does not fit (solo work, no remote, no review). Common shapes, from [09-optional-blocks.md](09-optional-blocks.md): long-lived branches and naming; commit message format; who reviews and how changes are integrated; the agent handoff rule (what it must hand over, who opens/merges requests); how conflicts are resolved; project-specific rules for schema or demo-data changes. **Concept conflicts** (two changes assume different things) always apply: stop, record an open question, ask, then continue.
 
 ## codebase-map.md
 
 Purpose: help a developer/agent find entry points and responsibilities **without** inventorying every file.
 
 - Intro states paths are relative to the app folder; the map intentionally skips small partials/models/components.
-- Sections: Routing & Access · Domains & Services (one bullet per domain: key service files and what they own) · HTTP & Interfaces (controllers, endpoints, JS components) · Schema, Demo & Tests · (dated) remediation notes · Map Maintenance.
+- Sections: Entry Points · Areas and Responsibilities (one bullet per area: key files and what they own) · Tests · Map Maintenance. Add more only if the project needs them.
 - **Maintenance rule:** update it in the same change that adds/removes a domain entry point or changes a core file's responsibility. Document responsibilities and relationships, not file lists.
 
 ## work-log.md
@@ -69,7 +58,7 @@ Chronological, **newest on top**, never delete old entries. One entry per work s
 **Module status:** 🟡/🟢 (also update the checklist tracker)
 **Verification:** test command and result (counts)
 **Blockers/notes (optional)**
-**PR:** #<n>
+**Review/PR (if any):** …
 ```
 
 It records *what was done*, not *what was decided* (that is the revision log).
@@ -94,4 +83,4 @@ For statements, concept revisions, or new decisions that arise **during** develo
 
 ## Development loop (what AGENTS.md section 3 expands)
 
-read docs in order → pick roadmap task by dependency → tracker 🟡 → branch → implement per checklist → on ambiguity: ask and log → tests pass → work log → tracker 🟢 → push + compare URL → wait for user merge confirmation. **Documentation checkpoint** every 0.5–1 phase: re-read tracker, roadmap dependency, full module PRD, relevant architecture, latest revision log; if misaligned, stop and fix docs before coding.
+read docs in order → pick roadmap task by dependency → tracker 🟡 → branch → implement per checklist → on ambiguity: ask and log → tests pass → work log → tracker 🟢 → hand over per the confirmed handoff rule (if any) → wait for the user's confirmation before dependent work. **Documentation checkpoint** every 0.5–1 phase: re-read tracker, roadmap dependency, full module PRD, relevant architecture, latest revision log; if misaligned, stop and fix docs before coding.

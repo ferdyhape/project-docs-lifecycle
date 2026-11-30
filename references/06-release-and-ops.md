@@ -1,6 +1,6 @@
 # 06 — Release & Operations Documents
 
-**Location:** `docs/development/uat-checklist.md`, `docs/development/server-access.md` · **Skeletons:** `templates/docs/development/`
+**Location:** `docs/development/uat-checklist.md`, `docs/development/server-access.md` · **Skeletons:** `templates/packs/uat/`, `templates/packs/server-access/` (optional packs)
 
 ## uat-checklist.md
 

@@ -8,7 +8,7 @@ It is **not** a template pack that fills itself in. Its core rule: **it never as
 
 Project docs rarely fail from lack of detail. They fail from:
 
-- **Drift**: the PRD, the ERD, and the code say different things.
+- **Drift**: the PRD, the architecture documents, and the code say different things.
 - **Silent assumptions**: an agent "helpfully" decides a business rule nobody stated.
 - **Unverified "done"**: a tracker says complete, the code says otherwise.
 
@@ -52,12 +52,12 @@ or invoke `/project-docs-lifecycle`. What happens:
 2. **Summary and correction.** Claude restates its understanding; you correct it.
 3. **Scaffold** (only after you confirm):
    ```bash
-   ~/.claude/skills/project-docs-lifecycle/scripts/scaffold.sh <project-folder> "<Project Name>" early --confirmed
+   ~/.claude/skills/project-docs-lifecycle/scripts/scaffold.sh <project-folder> "<Project Name>" --confirmed --with <packs>
    ```
 4. **Fill in order**: spec → PRD → architecture → roadmap/checklist → `AGENTS.md`. Before each document Claude asks that document's questions (Gates 1–4). Unanswered items remain `<!-- FILL -->` or are tagged `(assumed, confirm)`.
-5. **Near release**, scaffold the later set and run the audit flow:
+5. **Near release**, add the packs you want (audit, review package, UAT) without touching existing documents:
    ```bash
-   ~/.claude/skills/project-docs-lifecycle/scripts/scaffold.sh <project-folder> "<Project Name>" late --confirmed
+   ~/.claude/skills/project-docs-lifecycle/scripts/scaffold.sh <project-folder> "<Project Name>" --confirmed --with audit,review-package --packs-only
    ```
 
 Check what is still unfilled at any time:
@@ -70,9 +70,10 @@ Check what is still unfilled at any time:
 
 | Command | Effect |
 | --- | --- |
-| `scaffold.sh <dir> "<Name>" early --confirmed` | Pre-dev and development docs + `AGENTS.md`/`CLAUDE.md`/copilot pointer |
-| `scaffold.sh <dir> "<Name>" late --confirmed` | `docs/audit/` and `docs/review-package/` with PDF build tooling |
-| `scaffold.sh <dir> "<Name>" all --confirmed` | Both |
+| `scaffold.sh <dir> "<Name>" --confirmed` | Core set only: `AGENTS.md`, `CLAUDE.md`, `docs/INDEX.md`, spec, PRD, architecture (ADR + overview), development docs |
+| `scaffold.sh <dir> "<Name>" --confirmed --with data-model,flows,…` | Core + the optional packs you chose |
+| `scaffold.sh <dir> "<Name>" --confirmed --with <pack> --packs-only` | Add packs later without recreating dropped core files |
+| `scaffold.sh --list-packs` | Optional packs and when each applies |
 | `scaffold.sh <dir> --check` | Counts `FILL` markers, `(assumed, confirm)` tags, `(candidate)` rules, `{{...}}` and blank placeholders, with per-file FILL counts |
 
 It refuses to run without `--confirmed` (meaning: the intake questions were answered), never overwrites existing files, and adds `docs/development/server-access.md` to `.gitignore`.
@@ -80,7 +81,7 @@ It refuses to run without `--confirmed` (meaning: the intake questions were answ
 ## Principles
 
 1. One source of truth per kind of information; other documents link, never copy.
-2. Requirement changes are two-way: PRD, source spec, and ERD updated together and logged.
+2. Requirement changes are two-way: PRD, source spec, and affected architecture documents updated together and logged.
 3. Ambiguity gets a concrete-example question, answered and logged **before** coding.
 4. Code is truth; documents are claims.
 5. Honest limits: say what was not verified and what is still a guess.
@@ -91,20 +92,23 @@ Details: [`references/principles.md`](references/principles.md).
 
 - **Language:** templates are English. If you choose another language at intake, Claude translates headings and boilerplate as it fills each file.
 - **Dropping a document** (e.g. no design system for an API): delete it and remove its links (`grep -rn "<file>" AGENTS.md docs`), log it in the revision log.
-- **Templates are skeletons, not decisions.** Rule-like text in them (hard constraints, checklist items, library lists) is marked as a candidate that you must confirm or delete. The skill assumes no web stack, database migrations, roles, or Git host.
+- **Core templates are neutral skeletons.** They contain no roles table, database, server, or review-process assumptions. A section that does not apply is marked `Not applicable — decided <date> by <who>` and logged. Content only some projects need (roles, schema rules, hosting, UI rules, …) is in `references/09-optional-blocks.md` and is added only after you confirm it.
+- **Optional packs** (`data-model`, `flows`, `design-system`, `uat`, `server-access`, `audit`, `review-package`, `copilot`) are created only if you choose them.
 
 ## Layout
 
 ```
 SKILL.md          entry point: document map, hard rules, how to use
 references/       per-document purpose, format, rules, common mistakes (+ 00-intake.md question gates)
-templates/        skeleton files copied by the scaffold script (+ PDF build tooling)
+templates/core/   neutral skeletons always scaffolded
+templates/packs/  optional document packs (+ PDF build tooling in review-package)
 scripts/          scaffold.sh
 ```
 
 ## Status and limits
 
-- **Tested end to end in two live rounds**, with another Claude session role-playing the user on fictional projects: intake (Gate 0), spec, PRD, architecture, development docs, `AGENTS.md`, the `late` scaffold, and dropping a document. In both rounds, anything the "user" skipped stayed `<!-- FILL -->`, and an assumption an agent slipped in was caught and withdrawn when denied. Defects found in each round were fixed.
+- **Interactive flow tested in three live rounds**, with another Claude session role-playing the user on fictional projects of different types (two web apps and a CLI tool with no database, roles, or UI): intake, spec, PRD, architecture, development docs, `AGENTS.md`, adding optional packs, and dropping a document. In every round anything the "user" skipped stayed `<!-- FILL -->`, and an assumption an agent slipped in was caught and withdrawn when denied.
+- **Template neutrality**: round 3 showed that patching a web-product skeleton line by line never converges, so the core templates were rewritten as neutral skeletons and everything project-type-specific moved to optional packs and `references/09-optional-blocks.md`. An independent audit of that refactor found remaining nudges, which were then fixed. It has not been re-run on a fourth live project.
 - **Not yet exercised:** a real project with real code, the audit/re-audit flow on actual code, and a full review-package PDF with real content (the scaffold and a sample PDF build do run).
 - "Never assume" is an instruction to the agent, not a technical lock. The script enforces only `--confirmed`. `--check` cannot tell an intentional `FILL` (user skipped it) from a forgotten one, so read its counts with that in mind.
 - Issues and improvements are welcome.

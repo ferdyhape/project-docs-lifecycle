@@ -1,6 +1,6 @@
 # 08 — Client Review Package (Review Document + PDF)
 
-**Location:** `docs/review-package/` · **Skeletons + tooling:** `templates/docs/review-package/` (scaffold phase `late`)
+**Location:** `docs/review-package/` · **Skeletons + tooling:** `templates/packs/review-package/` (optional pack `review-package`)
 
 ## Purpose
 

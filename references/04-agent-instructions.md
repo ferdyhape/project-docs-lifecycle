@@ -1,7 +1,7 @@
 # 04 — Agent Instructions & Documentation Index
 
 **Locations:** `AGENTS.md`, `CLAUDE.md`, `.github/copilot-instructions.md`, `docs/INDEX.md`
-**Skeletons:** `templates/root/`, `templates/docs/INDEX.md`
+**Skeletons:** `templates/core/AGENTS.md`, `templates/core/CLAUDE.md`, `templates/core/docs/INDEX.md`, `templates/packs/copilot/`
 
 ## Purpose
 
@@ -20,23 +20,25 @@ Intro: who it is for + statement that CLAUDE.md / copilot-instructions.md only p
    1 INDEX → 2 tracker → 3 roadmap → 4 full PRD of the module → 5 relevant architecture → 6 codebase-map → 7 latest revision-log
    + mandatory documentation checkpoint every ~0.5–1 phase
    + "if any item is unread, do NOT start coding"
-## 3. Working Flow           ← numbered loop: pick task → mark tracker in-progress → branch → implement per checklist → ask on ambiguity → tests → work-log → tracker done → push + give compare URL
+## 3. Working Flow           ← numbered loop: pick task → mark tracker in-progress → (branch, if the project uses them) → implement per checklist → ask on ambiguity → (tests, if any) → work-log → tracker done → hand over per the confirmed handoff rule
 ## 4. Hard Constraints (non-negotiable)
 ## 5. When to Ask vs Decide  ← boundary + the clarification question format + one worked example
 ## 6. Quick Reference        ← table "Need to know… → open this file"
-## 7. Per-Tool Instructions  ← pointers to CLAUDE.md, copilot-instructions.md
+
 ```
 
-## Hard constraints: what to put there (adapt per project)
+## Hard constraints: what to put there
 
-- Do not change stack decisions in the ADR without explicit user approval.
-- Do not reinvent what a chosen library already does (list the libraries).
-- No direct commits to `main`/`develop`, no force-push to shared branches, no merging your own PR without review.
-- Never edit an already-merged migration; always add a new one.
-- Never enforce authorization in the UI only; enforce in backend (middleware/policy).
-- Project-specific core principles from the spec (e.g. traceability rules).
-- Never delete/alter PRD, architecture, or source spec without first logging the reason in the revision log.
-- Handoff rule: the agent pushes the branch and gives the compare URL; the **user** opens/merges the PR and reports back.
+Only constraints the user **stated or confirmed**, each with its source (spec section, ADR, or decision number). If the user stated none, write "None stated yet." The shapes below are examples of *kinds* of constraint; none is a default, and each needs a yes from the user (see [09-optional-blocks.md](09-optional-blocks.md)):
+
+- a rule protecting a documented decision (e.g. "do not change the ADR without approval");
+- a rule about which tools/libraries must or must not be used;
+- a rule about protected branches, force-push, or self-review;
+- a rule about how data/schema changes are made;
+- a rule about where authorization must be enforced;
+- a core principle taken from the spec;
+- the handoff rule (what the agent hands over, and who opens/merges requests).
+
 
 ## Pointer files
 
